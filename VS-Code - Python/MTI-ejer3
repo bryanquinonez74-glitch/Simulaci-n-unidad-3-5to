@@ -1,0 +1,29 @@
+import random
+import math
+import matplotlib.pyplot as plt
+
+# Parámetro lambda
+lam = 0.5  # puedes cambiarlo
+
+# Lista para guardar los números generados
+numeros_generados = []
+
+# Número de simulaciones
+n = 1000
+
+# Generar números usando el método de la transformada inversa
+for _ in range(n):
+    u = random.random()  # uniforme [0,1)
+    x = -math.log(1-u)/lam
+    numeros_generados.append(x)
+
+# Mostrar algunos números generados
+print("Primeros 10 números generados:", numeros_generados[:10])
+print("Media observada:", sum(numeros_generados)/n)
+
+# Graficar histograma
+plt.hist(numeros_generados, bins=20, color='skyblue', edgecolor='black')
+plt.title("Distribución Exponencial - Método de Transformada Inversa")
+plt.xlabel("Valor")
+plt.ylabel("Frecuencia")
+plt.show()

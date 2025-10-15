@@ -1,0 +1,29 @@
+import random
+import matplotlib.pyplot as plt
+
+# === Método de Convolución: Suma de dos variables aleatorias ===
+
+# Solicitar número de simulaciones
+n = int(input("Ingrese el número de simulaciones: "))
+
+# Diccionario para almacenar frecuencias
+frecuencias = {i: 0 for i in range(2, 13)}
+
+# Simulación de lanzamientos
+for _ in range(n):
+    dado1 = random.randint(1, 6)
+    dado2 = random.randint(1, 6)
+    suma = dado1 + dado2
+    frecuencias[suma] += 1
+
+# Mostrar resultados en consola
+print("\nSuma\tFrecuencia")
+for suma, freq in frecuencias.items():
+    print(f"{suma}\t{freq}")
+
+# Gráfica de resultados
+plt.bar(frecuencias.keys(), frecuencias.values(), color='skyblue', edgecolor='black')
+plt.title("Método de Convolución - Simulación de la suma de dos dados")
+plt.xlabel("Suma de los dados")
+plt.ylabel("Frecuencia")
+plt.show()

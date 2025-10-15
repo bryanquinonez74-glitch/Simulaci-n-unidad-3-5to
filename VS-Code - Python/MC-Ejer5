@@ -1,0 +1,36 @@
+import random
+import math
+import matplotlib.pyplot as plt
+
+def metodo_composicion(p, n):
+    resultados = []
+    for i in range(n):
+        u = random.random()  # número aleatorio uniforme [0,1)
+        if u < p:
+            x = random.random()  # Uniforme(0,1)
+        else:
+            u2 = random.random()
+            x = -math.log(1 - u2)  # Exponencial(λ=1)
+        resultados.append(x)
+    return resultados
+
+def main():
+    print("=== MÉTODO DE COMPOSICIÓN ===")
+    p = float(input("Probabilidad p (0-1): "))
+    n = int(input("Número de muestras: "))
+
+    datos = metodo_composicion(p, n)
+
+    print("\nValores generados:")
+    for i, valor in enumerate(datos, 1):
+        print(f"X{i} = {valor:.4f}")
+
+    # Gráfico
+    plt.plot(range(1, n+1), datos, marker='o')
+    plt.title("Método de Composición")
+    plt.xlabel("Número de muestra")
+    plt.ylabel("Valor generado")
+    plt.show()
+
+if __name__ == "__main__":
+    main()

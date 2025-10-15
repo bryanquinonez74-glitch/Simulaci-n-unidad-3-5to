@@ -1,0 +1,23 @@
+import random
+import time
+import os
+
+# Lista de valores del dado
+valores = [1, 2, 3, 4, 5, 6]
+
+# Simular el rodado del dado
+print("🎲 Lanzando el dado...\n")
+
+for i in range(10):  # cantidad de 'giros' del dado
+    cara = random.choice(valores)
+    os.system('cls' if os.name == 'nt' else 'clear')  # limpia la pantalla
+    print("🎲 Rodando...")
+    print(f"\n     ┌─────┐\n     │  {cara}  │\n     └─────┘")
+    time.sleep(0.2)  # velocidad de la animación
+
+# Resultado final
+resultado = random.choice(valores)
+os.system('cls' if os.name == 'nt' else 'clear')
+print("🎲 Resultado final:\n")
+print(f"     ┌─────┐\n     │  {resultado}  │\n     └─────┘")
+print(f"\nNúmero obtenido: {resultado}")

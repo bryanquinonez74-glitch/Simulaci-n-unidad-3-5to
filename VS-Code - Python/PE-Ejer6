@@ -1,0 +1,35 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+def box_muller(media, desviacion, cantidad):
+    valores = []
+    for _ in range(cantidad):
+        u1 = np.random.rand()
+        u2 = np.random.rand()
+        z = np.sqrt(-2 * np.log(u1)) * np.cos(2 * np.pi * u2)
+        valor = media + desviacion * z
+        valores.append(valor)
+    return valores
+
+def main():
+    print("=== Generador de Distribución Normal (Box-Muller) ===")
+    media = float(input("Ingrese la media (μ): "))
+    desviacion = float(input("Ingrese la desviación estándar (σ): "))
+    cantidad = int(input("Ingrese la cantidad de números: "))
+
+    valores = box_muller(media, desviacion, cantidad)
+
+    print("\nNúmeros generados:")
+    for v in valores:
+        print(f"{v:.4f}")
+
+    # Mostrar histograma
+    plt.hist(valores, bins=10, color='skyblue', edgecolor='black')
+    plt.title("Distribución Normal (Box-Muller)")
+    plt.xlabel("Valor")
+    plt.ylabel("Frecuencia")
+    plt.grid(True)
+    plt.show()
+
+if __name__ == "__main__":
+    main()

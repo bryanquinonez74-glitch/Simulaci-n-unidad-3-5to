@@ -1,0 +1,59 @@
+import tkinter as tk
+from tkinter import messagebox
+import math
+
+def calcular_chi():
+    try:
+        obs_text = entry_obs.get()
+        esp_text = entry_esp.get()
+
+        # Convertir a listas numéricas
+        observados = [float(x.strip()) for x in obs_text.split(",")]
+        esperados = [float(x.strip()) for x in esp_text.split(",")]
+
+        if len(observados) != len(esperados):
+            messagebox.showerror("Error", "Las listas deben tener la misma cantidad de valores.")
+            return
+
+        chi_cuadrado = sum((o - e)**2 / e for o, e in zip(observados, esperados))
+        gl = len(observados) - 1
+        valor_critico = obtener_valor_critico(gl)
+
+        resultado = f"χ² calculado = {chi_cuadrado:.4f} (gl = {gl})"
+        if chi_cuadrado < valor_critico:
+            decision = "✅ Se acepta H₀ (no hay diferencia significativa)"
+        else:
+            decision = "❌ Se rechaza H₀ (existe diferencia significativa)"
+
+        lbl_resultado.config(text=resultado)
+        lbl_decision.config(text=decision)
+
+    except Exception as e:
+        messagebox.showerror("Error", f"Datos inválidos.\n{e}")
+
+def obtener_valor_critico(gl):
+    tabla = {1: 3.84, 2: 5.99, 3: 7.81, 4: 9.49, 5: 11.07}
+    return tabla.get(gl, 11.07)
+
+# Interfaz
+root = tk.Tk()
+root.title("Prueba Chi-Cuadrado (χ²)")
+root.geometry("400x350")
+
+tk.Label(root, text="Prueba Chi-Cuadrado (χ²)", font=("Arial", 16, "bold")).pack(pady=10)
+tk.Label(root, text="Frecuencias observadas (ej: 2,4,5,3,6)").pack()
+entry_obs = tk.Entry(root, width=40)
+entry_obs.pack()
+
+tk.Label(root, text="Frecuencias esperadas (ej: 4,4,4,4,4)").pack()
+entry_esp = tk.Entry(root, width=40)
+entry_esp.pack()
+
+tk.Button(root, text="Calcular χ²", command=calcular_chi, bg="#4CAF50", fg="white").pack(pady=10)
+
+lbl_resultado = tk.Label(root, text="Resultado:", font=("Arial", 12))
+lbl_resultado.pack()
+lbl_decision = tk.Label(root, text="Decisión:", font=("Arial", 12))
+lbl_decision.pack()
+
+root.mainloop()
